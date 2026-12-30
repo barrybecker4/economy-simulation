@@ -1,0 +1,20 @@
+# Long simulations and multi-seed regressions. It only runs when you ask for it: on GitHub, open
+# Actions, pick "Run slow tests", and press "Run workflow".
+name: Run slow tests
+
+on: workflow_dispatch
+
+jobs:
+  slow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run test:slow

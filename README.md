@@ -20,12 +20,19 @@ rise. AI adoption and autonomous agents are sliders with neutral settings that t
 ```sh
 pnpm install
 pnpm test
+pnpm run test:slow
+pnpm run test:all
 pnpm run typecheck
 pnpm run lint
 pnpm run check
 ```
 
-`pnpm run check` runs lint, format check, typecheck, and tests.
+`pnpm test` is the fast suite used by CI and by the publish workflow: unit tests and small-scale sims
+(`*.test.ts`, excluding `*.slow.test.ts`). `pnpm run test:slow` runs the long multi-seed and large-population
+sims (`*.slow.test.ts`) only. `pnpm run test:all` runs both. On GitHub, open Actions, pick **Run slow tests**, and
+press **Run workflow** to run the slow suite remotely; it never runs on push or pull request.
+
+`pnpm run check` runs lint, format check, typecheck, and the fast tests.
 
 Run a scenario. The output records the resolved configuration, the metric series, and the ledger audit:
 
