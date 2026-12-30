@@ -202,17 +202,29 @@ describe('phase 17 AI bullishness and robotics', () => {
         name: 'high-bullishness',
         seed: 1,
         ticks: 1200,
-        sliders: { ...FEATURE_OFF, 'ai.bullishness': 1.5 },
+        // Long horizon at a mid-size population; full default scale (4k) is a multi-minute sim.
+        sliders: {
+          ...FEATURE_OFF,
+          'scale.households': 200,
+          'scale.firms': 20,
+          'scale.banks': 1,
+          'ai.bullishness': 1.5,
+        },
       }),
     );
     expect(result.audit.ok).toBe(true);
     const gdp = result.metrics.series.realGdp;
     expect(gdp.every((value) => value !== null && Number.isFinite(value))).toBe(true);
-  }, 120_000);
+  }, 180_000);
 
   it('finishes 1200 months of extreme AI with a finite price level', async () => {
     await new Promise((resolve) => setImmediate(resolve));
-    const overrides = applyCategoryOption('aiBullishness', 'extreme', { ...FEATURE_OFF });
+    const overrides = applyCategoryOption('aiBullishness', 'extreme', {
+      ...FEATURE_OFF,
+      'scale.households': 200,
+      'scale.firms': 20,
+      'scale.banks': 1,
+    });
     const result = simulate(
       loadScenario({ name: 'extreme-bullishness', seed: 1, ticks: 1200, sliders: overrides }),
     );

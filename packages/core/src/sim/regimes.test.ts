@@ -99,6 +99,10 @@ describe('regimes', () => {
         ticks: 360,
         sliders: {
           ...FEATURE_OFF,
+          // Mid-size population keeps a long bitcoin run under the CI time budget.
+          'scale.households': 200,
+          'scale.firms': 20,
+          'scale.banks': 1,
           'regime.type': 'bitcoin',
           'bank.capitalRatio': 0.16,
           'government.spendingShareOfGDP': 0.1,
@@ -110,7 +114,7 @@ describe('regimes', () => {
     expect(result.audit.ok).toBe(true);
     expect(result.metrics.ticks).toHaveLength(360);
     expect(series(result, 'auditOk').every((value) => value === 1)).toBe(true);
-  }, 60_000);
+  }, 180_000);
 });
 
 function run(sliders: Record<string, number | string>): SimulationResult {

@@ -45,9 +45,7 @@ describe('pure economy formulas', () => {
       laborStar: 4,
       automatedSeats: true,
     };
-    expect(
-      productionCapacity({ ...base, labor: 0, aiFactor: 1, humanWeight: 1 }),
-    ).toBe(0);
+    expect(productionCapacity({ ...base, labor: 0, aiFactor: 1, humanWeight: 1 })).toBe(0);
     const automated = productionCapacity({
       ...base,
       labor: 0,
@@ -86,12 +84,7 @@ describe('pure economy formulas', () => {
     };
     expect(productionCapacity({ ...base, labor: 0, humanWeight: 1e-9 })).toBe(0);
     const shrunk = productionCapacity({ ...base, labor: 2, humanWeight: 0.5 });
-    const prior =
-      1 *
-      1 *
-      8 ** 0.5 *
-      4 ** 0.5 *
-      (2 / (4 * 0.5)) ** ((1 - 0.5) * 0.5);
+    const prior = 1 * 1 * 8 ** 0.5 * 4 ** 0.5 * (2 / (4 * 0.5)) ** ((1 - 0.5) * 0.5);
     expect(shrunk).toBeCloseTo(prior, 12);
   });
 
@@ -137,9 +130,7 @@ describe('pure economy formulas', () => {
     expect(
       humanTaskWeight({ adopted, taskGain: gain, inForce: 0.8, laborReplacement: 0.5 }),
     ).toBeCloseTo(0.5 * current + 0.5 * 0.2, 12);
-    expect(
-      humanTaskWeight({ adopted: 0, taskGain: 2, inForce: 0, laborReplacement: 1 }),
-    ).toBe(1);
+    expect(humanTaskWeight({ adopted: 0, taskGain: 2, inForce: 0, laborReplacement: 1 })).toBe(1);
   });
 
   it('grows the subagent field along the adoption curve', () => {

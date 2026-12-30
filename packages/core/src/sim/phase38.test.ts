@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { loadScenario } from '../config/load.js';
 import type { MetricId } from '../metrics/metrics.js';
 import type { SimulationResult } from '../engine/engine.js';
-import { equityFor, loansAt } from './banking.js';
 import { createEconomy } from './init.js';
 import { loadParameters } from './parameters.js';
 import { resolveInsolventBanks } from './resolution.js';
@@ -77,9 +76,15 @@ describe('phase 38 bank resolution', () => {
       throw new Error('Missing bank');
     }
     bank.equity = -50_000;
-    const depositsBefore = economy.households.reduce((sum, h) => sum + (h.bank === bank.id ? h.deposit : 0), 0);
+    const depositsBefore = economy.households.reduce(
+      (sum, h) => sum + (h.bank === bank.id ? h.deposit : 0),
+      0,
+    );
     resolveInsolventBanks(economy);
-    const depositsAfter = economy.households.reduce((sum, h) => sum + (h.bank === bank.id ? h.deposit : 0), 0);
+    const depositsAfter = economy.households.reduce(
+      (sum, h) => sum + (h.bank === bank.id ? h.deposit : 0),
+      0,
+    );
     // With lower opening deposits (6.5 vs 30 months), the deposit base is smaller.
     // A -50k equity hole is too deep for the deposit base to cover via bail-in.
     // The test verifies bail-in occurred (deposits fell) even if the bank failed.

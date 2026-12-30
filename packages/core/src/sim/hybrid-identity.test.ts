@@ -57,6 +57,9 @@ describe('hybrid custody write-offs', () => {
         seed: 1,
         ticks: 120,
         sliders: {
+          'scale.households': 200,
+          'scale.firms': 20,
+          'scale.banks': 1,
           'regime.type': 'hybrid',
           'money.choiceSpeed': 1,
           'money.bitcoinTrust': 1.66,
@@ -66,7 +69,7 @@ describe('hybrid custody write-offs', () => {
       }),
     );
     expect(result.audit.ok).toBe(true);
-  }, 60_000);
+  }, 120_000);
 
   it('keeps bank books closed when trust equals legal tender at choice speed 1', () => {
     const monetary = {

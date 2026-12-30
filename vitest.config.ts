@@ -14,9 +14,12 @@ export default defineConfig({
     include: ['packages/*/src/**/*.test.ts'],
     exclude: ['**/*.integration.test.ts'],
     environment: 'node',
-    testTimeout: 15_000,
-    hookTimeout: 15_000,
+    // Default scale is 4,000 households; multi-seed sims need more than 15s even alone.
+    testTimeout: 60_000,
+    hookTimeout: 60_000,
     // Fork workers block birpc onTaskUpdate during multi-minute synchronous sims; threads avoid false exit 1.
     pool: 'threads',
+    // Cap parallelism so several full-scale sims do not time out by starving each other.
+    maxWorkers: 2,
   },
 });

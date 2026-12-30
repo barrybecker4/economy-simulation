@@ -50,7 +50,7 @@ export const BEHAVIOR_SLIDERS: readonly Slider[] = [
     6.5,
     6,
     60,
-    'Months of the base wage, scaled by skill squared, held as each household\'s opening deposit. The default of 6.5 is calibrated to achieve realistic money velocity (annualized 1.1-2.2, matching US M2V). Lower values raise velocity further but can cause sharp spending changes in early months. At 30 deposits are about 2.5 years of income and velocity falls well below real-world levels. Households spend from deposits above 11 months of income at a rate of 8 percent per month.',
+    "Months of the base wage, scaled by skill squared, held as each household's opening deposit. The default of 6.5 is calibrated to achieve realistic money velocity (annualized 1.1-2.2, matching US M2V). Lower values raise velocity further but can cause sharp spending changes in early months. At 30 deposits are about 2.5 years of income and velocity falls well below real-world levels. Households spend from deposits above 11 months of income at a rate of 8 percent per month.",
   ),
   numberSlider(
     'household.skillSigma',

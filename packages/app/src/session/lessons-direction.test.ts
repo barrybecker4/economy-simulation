@@ -4,12 +4,7 @@ import { listSliders } from '../../../core/src/config/registry.js';
 import type { MetricId } from '../../../core/src/metrics/metrics.js';
 import { simulate } from '../../../core/src/sim/simulate.js';
 import { LESSON_RELATIVE_BAND } from '../lesson/readout.js';
-import {
-  applyLessonLever,
-  lessonRunSeed,
-  lessonRunTicks,
-  requireLesson,
-} from './lessons.js';
+import { applyLessonLever, lessonRunSeed, lessonRunTicks, requireLesson } from './lessons.js';
 import { resolvedSliders } from './sliders.js';
 
 const sliders = listSliders();
@@ -62,12 +57,7 @@ function runSide(
   ).metrics.series;
 }
 
-function ending(
-  base: SeriesMap,
-  variant: SeriesMap,
-  id: MetricId,
-  relativeBand = 0,
-): Direction {
+function ending(base: SeriesMap, variant: SeriesMap, id: MetricId, relativeBand = 0): Direction {
   const from = lastFinite(base[id]);
   const to = lastFinite(variant[id]);
   if (relativeBand > 0 && from > 0 && Math.abs(to / from - 1) <= relativeBand) {
@@ -80,15 +70,18 @@ describe('lesson seed-1 directions', () => {
   it('locks the classroom answer-key directions for seed 1', () => {
     const prices = requireLesson('prices');
     const pricesSeries = runSide(prices.baseline, prices);
-    expect(direction(firstFinite(pricesSeries.priceApparel), lastFinite(pricesSeries.priceApparel))).toBe(
-      'lower',
-    );
     expect(
-      direction(firstFinite(pricesSeries.priceElectronics), lastFinite(pricesSeries.priceElectronics)),
+      direction(firstFinite(pricesSeries.priceApparel), lastFinite(pricesSeries.priceApparel)),
     ).toBe('lower');
-    expect(direction(firstFinite(pricesSeries.priceHousing), lastFinite(pricesSeries.priceHousing))).toBe(
-      'higher',
-    );
+    expect(
+      direction(
+        firstFinite(pricesSeries.priceElectronics),
+        lastFinite(pricesSeries.priceElectronics),
+      ),
+    ).toBe('lower');
+    expect(
+      direction(firstFinite(pricesSeries.priceHousing), lastFinite(pricesSeries.priceHousing)),
+    ).toBe('higher');
 
     const interest = requireLesson('interest');
     const interestBase = runSide(interest.baseline, interest);

@@ -82,7 +82,7 @@ describe('nominal redenomination', () => {
       expect(ratio).toBeGreaterThan(0.9);
       expect(ratio).toBeLessThan(1.1);
     }
-  }, 30_000);
+  }, 180_000);
 });
 
 function series(result: SimulationResult, id: MetricId): number[] {

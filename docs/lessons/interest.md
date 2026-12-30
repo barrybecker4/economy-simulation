@@ -22,8 +22,8 @@ The full fiat rule (simplified) is:
 
 - Baseline multiplier: **1.5**
 - Change: multiplier **1.5 → 2.5**
-- Example if inflation were 0% and the goal 2%:  
-  - Baseline: add `1.5 × (−2%) = −3` percentage points into the rate  
+- Example if inflation were 0% and the goal 2%:
+  - Baseline: add `1.5 × (−2%) = −3` percentage points into the rate
   - Stronger: add `2.5 × (−2%) = −5` percentage points (a bigger cut)
 - So “react more strongly” means **a larger add-in on the miss**, which **cuts** when inflation is too low and **raises** when it is too high. It does not mean “always raise rates.”
 

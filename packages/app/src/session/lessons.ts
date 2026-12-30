@@ -90,14 +90,6 @@ function emptyBaseline(): { regime: string; overrides: Record<string, number | s
   return { regime: defaultRegime(), overrides: {} };
 }
 
-function worldPlain(id: string): string {
-  const world = SCENARIO_WORLDS.find((item) => item.id === id);
-  if (world === undefined) {
-    throw new Error(`Unknown scenario world ${id}`);
-  }
-  return world.plain;
-}
-
 function optionLabel(categoryId: string, optionId: string): string {
   return optionById(categoryId, optionId).name;
 }
@@ -155,13 +147,7 @@ export const LESSONS: readonly Lesson[] = [
         title: 'Prices',
         description:
           'The CPI is the average of the basket. Category prices can move apart: some rise while others fall.',
-        lineIds: [
-          'priceLevel',
-          'priceHousing',
-          'priceMedical',
-          'priceApparel',
-          'priceElectronics',
-        ],
+        lineIds: ['priceLevel', 'priceHousing', 'priceMedical', 'priceApparel', 'priceElectronics'],
       },
     ],
     snapshotMetrics: [
@@ -393,7 +379,8 @@ export const LESSONS: readonly Lesson[] = [
       {
         key: 'earnings',
         title: 'Who earns the output',
-        description: 'Labor share is wages over output. Capital share is profits over wages plus profits.',
+        description:
+          'Labor share is wages over output. Capital share is profits over wages plus profits.',
         lineIds: ['laborShare', 'capitalShare'],
       },
       {
@@ -408,7 +395,8 @@ export const LESSONS: readonly Lesson[] = [
       { id: 'ubiOutlay', label: 'Household grant' },
     ],
     prediction: {
-      prompt: 'If households get a grant from the AI share of output, what happens to the grant line?',
+      prompt:
+        'If households get a grant from the AI share of output, what happens to the grant line?',
       choices: [
         { id: 'grant-rises', label: 'The grant rises as machines arrive' },
         { id: 'grant-zero', label: 'The grant stays at zero' },
@@ -530,7 +518,7 @@ export function applyPatch(
   baseline: Readonly<Record<string, number | string>>,
   patch: Readonly<Record<string, number | string>>,
 ): Record<string, number | string> {
-  const next: Record<string, number | string> = { ...baseline };
+  let next: Record<string, number | string> = { ...baseline };
   for (const id of Object.keys(patch)) {
     const value = patch[id];
     if (value === undefined) {
@@ -538,9 +526,15 @@ export function applyPatch(
     }
     const slider = getSlider(id);
     if (String(value) === String(slider.default)) {
-      delete next[id];
+      const cleaned: Record<string, number | string> = {};
+      for (const [key, existing] of Object.entries(next)) {
+        if (key !== id) {
+          cleaned[key] = existing;
+        }
+      }
+      next = cleaned;
     } else {
-      next[id] = value;
+      next = { ...next, [id]: value };
     }
   }
   return next;
@@ -590,7 +584,11 @@ export function matchingLessonChoice(
     if (lesson.id === 'deficit') {
       const assumptions = readDeficitAssumptions(overrides);
       for (const option of lesson.control.options) {
-        const side = deficitLessonSide(option.id, assumptions.addsDemand, assumptions.pricesFollowDemand);
+        const side = deficitLessonSide(
+          option.id,
+          assumptions.addsDemand,
+          assumptions.pricesFollowDemand,
+        );
         if (sameOverrides(side.overrides, overrides) && regime === side.regime) {
           return option.id;
         }
@@ -609,10 +607,7 @@ export function matchingLessonChoice(
   if (categoryId === undefined) {
     return null;
   }
-  if (
-    sameOverrides(lesson.baseline.overrides, overrides) &&
-    regime === lesson.baseline.regime
-  ) {
+  if (sameOverrides(lesson.baseline.overrides, overrides) && regime === lesson.baseline.regime) {
     return lesson.control.baselineId;
   }
   for (const option of lesson.control.options) {

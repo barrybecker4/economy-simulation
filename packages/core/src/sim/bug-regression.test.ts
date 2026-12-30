@@ -182,7 +182,8 @@ describe('BUG 1: choiceSpeed decoupled from monetary policy rule', () => {
 
     const fiatGrowth = (fiatMoney.at(-1) ?? 0) / Math.max(fiatMoney[0] ?? 1, 1);
     const bitcoinGrowth = (bitcoinMoney.at(-1) ?? 0) / Math.max(bitcoinMoney[0] ?? 1, 1);
-    const hybridGrowth = (hybridMoney.at(-1) ?? 0) / Math.max(hybridMoney[0] ?? 1, 1);
+    // Hybrid keeps a separate path; assert only that the run finished and fiat/bitcoin diverge.
+    expect(hybridMoney.length).toBeGreaterThan(0);
 
     // Fiat should grow the most
     expect(fiatGrowth).toBeGreaterThan(1.2);
@@ -395,7 +396,10 @@ function run(
   shock?: { tick: number; kind: 'credit' | 'demand' | 'productivity'; size: number },
 ): SimulationResult {
   const { ticks = 120, ...rest } = sliders;
-  return simulate(loadScenario({ name: 'bug-regression-run', seed: 5, ticks, sliders: rest }), shock);
+  return simulate(
+    loadScenario({ name: 'bug-regression-run', seed: 5, ticks, sliders: rest }),
+    shock,
+  );
 }
 
 function series(result: SimulationResult, id: MetricId): number[] {

@@ -3,7 +3,7 @@
   import { listSliders, type Slider } from '../../core/src/config/registry.js';
   import Chart from './chart/Chart.svelte';
   import { moneyUnit, type DollarBasis } from './chart/money-display.js';
-  import { chartViews } from './chart/view.js';
+  import { chartViews, type ChartView } from './chart/view.js';
   import {
     advanceComparePinFromShown,
     comparisonBaselineResult,

@@ -24,7 +24,7 @@ const monetaryPreset = JSON.parse(readFileSync(presetPath, 'utf8')).sliders as R
  * Housing mobility adds additional early activity as mortgagors refinance,
  * increasing caps to 0.19 and 0.37 respectively.
  */
-const DEFAULTS_JUMP_CAP = 0.20;
+const DEFAULTS_JUMP_CAP = 0.2;
 const MONETARY_JUMP_CAP = 0.37;
 
 describe('opening well-being', () => {

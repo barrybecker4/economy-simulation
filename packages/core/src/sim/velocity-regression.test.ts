@@ -1,19 +1,21 @@
 import { describe, it, expect } from 'vitest';
-import { simulate } from './simulate.js';
 import { loadScenario } from '../config/load.js';
+import type { MetricId } from '../metrics/metrics.js';
+import type { SimulationResult } from '../engine/engine.js';
+import { simulate } from './simulate.js';
 
 function mean(arr: number[]): number {
   if (arr.length === 0) return 0;
   return arr.reduce((sum, val) => sum + val, 0) / arr.length;
 }
 
-function series(result: any, id: string): number[] {
-  return (result.metrics.series[id] || []).filter((v: number | null) => v !== null);
+function series(result: SimulationResult, id: MetricId): number[] {
+  return (result.metrics.series[id] || []).filter((v: number | null): v is number => v !== null);
 }
 
 /**
  * Regression test for issue #8: money velocity calibration.
- * 
+ *
  * Ensures annualized velocity (×12) is within or clearly near the real-world
  * range of 1.1-2.2/yr for US M2V. Housing mobility (issue #12) increases
  * mortgage originations, which expands M2 and lowers velocity somewhat.
@@ -38,7 +40,7 @@ describe('velocity regression (issue #8)', () => {
           'ai.automatableShareStart': 0.3,
           'ai.automatableShareEnd': 0.3,
         },
-      })
+      }),
     );
 
     expect(result.audit.ok).toBe(true);
@@ -70,7 +72,7 @@ describe('velocity regression (issue #8)', () => {
           'ai.automatableShareStart': 0.3,
           'ai.automatableShareEnd': 0.3,
         },
-      })
+      }),
     );
 
     expect(result.audit.ok).toBe(true);
@@ -101,7 +103,7 @@ describe('velocity regression (issue #8)', () => {
           'ai.automatableShareStart': 0.3,
           'ai.automatableShareEnd': 0.3,
         },
-      })
+      }),
     );
 
     expect(result.audit.ok).toBe(true);
@@ -112,7 +114,7 @@ describe('velocity regression (issue #8)', () => {
     const annualized = monthly * 12;
 
     console.log(`Bitcoin annualized velocity: ${annualized.toFixed(2)}/yr`);
-    
+
     // Bitcoin may legitimately differ due to deflation dynamics
     // Just verify it's positive and reasonable
     expect(annualized).toBeGreaterThan(0.3);
