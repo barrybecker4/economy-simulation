@@ -37,10 +37,7 @@ export function housingPriceMultiple(input: {
 }
 
 /** Construction-tech factor on the months-of-income sticker: (1 + g_c)^(-years). */
-export function constructionCostFactor(
-  constructionProductivity: number,
-  years: number,
-): number {
+export function constructionCostFactor(constructionProductivity: number, years: number): number {
   if (!(years > 0) || !(constructionProductivity > -1)) {
     return 1;
   }

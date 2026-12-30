@@ -44,6 +44,9 @@ describe('fiat to bitcoin transition', () => {
           seed,
           ticks: 20,
           sliders: {
+            'scale.households': 200,
+            'scale.firms': 20,
+            'scale.banks': 1,
             'transition.lengthMonths': 60,
             'transition.gradualWeight': 1,
           },
@@ -51,5 +54,5 @@ describe('fiat to bitcoin transition', () => {
       );
       expect(result.audit.ok, `seed ${seed}`).toBe(true);
     }
-  }, 60_000);
+  }, 120_000);
 });

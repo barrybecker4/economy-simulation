@@ -33,7 +33,10 @@ function runSide(addsDemand: boolean, pricesFollowDemand: boolean, deficit: bool
   return { kind: 'run', ticks, series: out };
 }
 
-function priceDirection(addsDemand: boolean, pricesFollowDemand: boolean): 'higher' | 'lower' | 'same' {
+function priceDirection(
+  addsDemand: boolean,
+  pricesFollowDemand: boolean,
+): 'higher' | 'lower' | 'same' {
   const baseline = runSide(addsDemand, pricesFollowDemand, false);
   const variant = runSide(addsDemand, pricesFollowDemand, true);
   return endingDirection(baseline, variant, 'priceLevel', LESSON_RELATIVE_BAND);

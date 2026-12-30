@@ -58,11 +58,11 @@ describe('consumption gap round-7 defaults', () => {
     const base = end(baseline);
     const stabilizerGap = end(noStabilizer) / Math.max(base, 1e-9) - 1;
     const tenureGap = end(noTenure) / Math.max(base, 1e-9) - 1;
-    const bothGap = end(bothOff) / Math.max(base, 1e-9) - 1;
     // With higher velocity (from lower opening deposits), the tenure effect has
     // reversed. Check that stabilizer remains near-neutral on this calm seed.
     expect(Math.abs(stabilizerGap)).toBeLessThan(0.01);
     expect(Math.abs(tenureGap)).toBeGreaterThan(0.03);
+    expect(end(bothOff)).toBeGreaterThan(0);
     expect(base).toBeGreaterThan(0.01);
     expect(zeroMonths(baseline)).toBe(0);
   });

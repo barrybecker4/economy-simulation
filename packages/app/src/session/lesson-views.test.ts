@@ -28,14 +28,7 @@ describe('presentLessonCharts', () => {
     const lesson = requireLesson('prices');
     const presented = presentLessonCharts(
       [
-        view('prices', [
-          'CPI',
-          'Food and bev',
-          'Housing',
-          'Medical',
-          'Apparel',
-          'Electronics',
-        ]),
+        view('prices', ['CPI', 'Food and bev', 'Housing', 'Medical', 'Apparel', 'Electronics']),
         view('labor', ['Unemployment']),
       ],
       lesson,

@@ -71,10 +71,7 @@ function change(result: RunSuccess, id: MetricId): number {
   return end - open;
 }
 
-function rateGuess(
-  guessId: string,
-  direction: 'higher' | 'lower' | 'same',
-): PredictionFeedback {
+function rateGuess(guessId: string, direction: 'higher' | 'lower' | 'same'): PredictionFeedback {
   const happened =
     direction === 'higher'
       ? 'The policy rate ended higher.'
@@ -88,10 +85,7 @@ function rateGuess(
   return scored(matched, happened);
 }
 
-function pricesGuess(
-  guessId: string,
-  direction: 'higher' | 'lower' | 'same',
-): PredictionFeedback {
+function pricesGuess(guessId: string, direction: 'higher' | 'lower' | 'same'): PredictionFeedback {
   const happened =
     direction === 'higher'
       ? 'Prices ended higher.'
@@ -105,10 +99,7 @@ function pricesGuess(
   return scored(matched, happened);
 }
 
-function grantGuess(
-  guessId: string,
-  direction: 'higher' | 'lower' | 'same',
-): PredictionFeedback {
+function grantGuess(guessId: string, direction: 'higher' | 'lower' | 'same'): PredictionFeedback {
   const happened =
     direction === 'higher'
       ? 'The household grant rose.'

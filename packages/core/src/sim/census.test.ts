@@ -59,7 +59,7 @@ describe('household census', () => {
       throw new Error('missing household');
     }
     household.mortgage = 150; // Debt exceeds deposits: net worth = 100 - 150 = -50
-    
+
     const withDebt = measureHouseholds(economy);
     expect(withDebt.claimWealthTotal).toBe(0); // Still no equity market
     // wealth.total sums only non-negative: 19×100 + 0 = 1900

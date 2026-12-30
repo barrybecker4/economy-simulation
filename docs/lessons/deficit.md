@@ -32,11 +32,11 @@
 Deficit spending versus the matched balanced baseline. A gap under 2 percent counts as “about the same” in the
 snapshot and charts.
 
-| Extra spending adds demand | Prices follow goods demand | CPI versus baseline | Matching price guess |
-| --- | --- | --- | --- |
-| Off | Off | About the same | Prices stay about the same |
-| On | Off | About the same | Prices stay about the same |
-| Off | On | Lower | Prices end lower |
-| On | On | Much higher | Prices end higher |
+| Extra spending adds demand | Prices follow goods demand | CPI versus baseline | Matching price guess       |
+| -------------------------- | -------------------------- | ------------------- | -------------------------- |
+| Off                        | Off                        | About the same      | Prices stay about the same |
+| On                         | Off                        | About the same      | Prices stay about the same |
+| Off                        | On                         | Lower               | Prices end lower           |
+| On                         | On                         | Much higher         | Prices end higher          |
 
 Unemployment ends the same for every row on seed 1.

@@ -91,9 +91,11 @@ describe('displayMoneySeries', () => {
   it('converts pointwise and keeps nulls', () => {
     const values = [100, null, 200];
     const prices = [120, 120, 240];
-    expect(
-      displayMoneySeries(values, 'moneySupply', 'fiat', 'nominal', prices, 120),
-    ).toEqual([5_000, null, 10_000]);
+    expect(displayMoneySeries(values, 'moneySupply', 'fiat', 'nominal', prices, 120)).toEqual([
+      5_000,
+      null,
+      10_000,
+    ]);
     expect(displayMoneySeries(values, 'moneySupply', 'fiat', 'real', prices, 120)).toEqual([
       5_000,
       null,

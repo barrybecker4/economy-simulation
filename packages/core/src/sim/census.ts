@@ -50,7 +50,10 @@ export function measureHouseholds(economy: Economy): HouseholdMeasures {
     // Wealth distribution with standard Gini (shifts negatives to stay well-defined).
     // Tail shares and quintiles include negative net worth in numerator but use positive
     // total as denominator, matching US wealth inequality measurement conventions.
-    wealth: distributionOf(holdings.map((holding) => holding.combined), true),
+    wealth: distributionOf(
+      holdings.map((holding) => holding.combined),
+      true,
+    ),
     cashWealthTotal: holdings.reduce((sum, holding) => sum + holding.cashPart, 0),
     claimWealthTotal: holdings.reduce((sum, holding) => sum + holding.claimPart, 0),
     skill: distributionOf(economy.households.map((household) => household.skill)),
@@ -130,7 +133,7 @@ interface WealthHolding {
 /**
  * Partition household wealth (net worth: assets minus liabilities) into cash and capital claims.
  * Net worth can be negative when debt exceeds assets, matching US data where the bottom 20%
- * hold about -0.2% of wealth. Combined is cash + claim (no floor). Cash part is 
+ * hold about -0.2% of wealth. Combined is cash + claim (no floor). Cash part is
  * min(combined, max(cash, 0)); the rest is the claim part.
  */
 function householdHoldings(economy: Economy): WealthHolding[] {

@@ -101,14 +101,6 @@ function end(result: SimulationResult, id: MetricId): number {
   return series(result, id).at(-1) ?? 0;
 }
 
-function at(result: SimulationResult, id: MetricId, tick: number): number {
-  return result.metrics.series[id][tick] ?? 0;
-}
-
 function peak(result: SimulationResult, id: MetricId): number {
   return Math.max(...result.metrics.series[id].map((value) => value ?? 0));
-}
-
-function moneyWage(result: SimulationResult, tick: number): number {
-  return at(result, 'realWage', tick) * at(result, 'priceLevel', tick);
 }

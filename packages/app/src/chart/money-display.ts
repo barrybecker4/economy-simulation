@@ -193,7 +193,10 @@ export function wealthDescription(
     kind === 'total'
       ? ' For the output pie that grows like historical real GDP, see the Output chart.'
       : '';
-  const seeds = kind === 'total' ? ' More than one seed draws the median.' : ' More than one seed draws each median.';
+  const seeds =
+    kind === 'total'
+      ? ' More than one seed draws the median.'
+      : ' More than one seed draws each median.';
   if (moneyUnit(regime) === 'satoshis') {
     return `${stock} Charted amounts use the shared satoshi display scale.${output}${seeds}`;
   }

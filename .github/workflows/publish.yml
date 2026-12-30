@@ -23,7 +23,8 @@ jobs:
           version: 9.15.9
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          # Match .nvmrc / CI so publish and check run on the same Node.
+          node-version: 26
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test

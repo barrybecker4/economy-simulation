@@ -209,11 +209,7 @@ function viewFromSpec(
   return view;
 }
 
-function panelDescription(
-  spec: ChartPanel,
-  regime: string,
-  dollarBasis: DollarBasis,
-): string {
+function panelDescription(spec: ChartPanel, regime: string, dollarBasis: DollarBasis): string {
   if (spec.key === 'living') {
     return livingStandardsDescription(dollarBasis, regime);
   }
