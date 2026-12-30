@@ -61,7 +61,7 @@ The web app runs the same simulation in a worker. Presets, the assumption ledger
 pnpm --filter @economy-simulation/app dev
 ```
 
-A production build is static. GitHub Pages can host it. There is no server to run.
+A production build is static. There is no server to run.
 
 ```sh
 pnpm --filter @economy-simulation/app build
@@ -69,9 +69,18 @@ pnpm --filter @economy-simulation/app preview
 ```
 
 The build writes `packages/app/dist`. Asset paths are relative to that directory, so the same files work at the root of
-a site or in a subdirectory. Copy the contents of `dist` into the website repository, including `assets/` and
-`favicon.svg` alongside `index.html`, then commit and push. Files placed in `economy/` are served at
-`https://example.github.io/economy/`.
+a site or in a subdirectory.
+
+## Live site
+
+The app is published at [https://barrybecker4.github.io/economy-simulation/](https://barrybecker4.github.io/economy-simulation/).
+
+To publish (or publish again):
+
+1. On GitHub, open Settings, then Pages, and choose "GitHub Actions" as the source. You only have to do this once.
+2. Open Actions, pick "Publish the website", and press "Run workflow".
+
+That only runs when you ask for it. Tests must pass before the build is deployed.
 
 Open the page on the site, or use `preview`. The app is an ES module, so opening `index.html` as a file will not run it.
 A link keeps the seed and sliders in the query string. A query parameter whose name starts with `_` is ignored,
